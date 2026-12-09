@@ -1,0 +1,20 @@
+Case,Objective,Input,Expected result,Actual result,Status
+1,Insert a product,"P99, Oats, Cereals, kg, 2.25, min 1",Adds P99 and stores 2.25 kg.,Added and saved at 2.25 kg.,Passed
+2,Reject a duplicate code,Add p01 with P01 already present,"Rejects the duplicate, preserving P01.",Already-exists warning; P01 still has 22 kg.,Passed
+3,Reject nonnumeric quantity,"P99 quantity: abc, then 2",Prompts again and stores 2.,Validation prompt; saved 2 kg.,Passed
+4,Reject negative quantity,"P99 quantity: -2, then 0",Rejects -2 and accepts zero stock.,Negative warning; saved zero stock.,Passed
+5,Find existing product,Find p01 by code.,"Shows Rice, code P01.",Displayed P01 | Rice.,Passed
+6,Handle unknown product,Find P99 by code.,Shows a missing-code message.,Displayed Product code not found.,Passed
+7,Ignore case in text search,Search for uHt MiL.,Matches UHT milk.,Displayed P05 | UHT milk.,Passed
+8,Load with no data file,Start in an empty directory and view inventory.,Creates a file and shows empty inventory.,File created; inventory count was zero.,Passed
+9,Load a malformed file line,Valid P01 and P02 around BROKEN;record.,"Warns for line 2, keeps both records and blocks save.",Both records shown; original bytes preserved.,Passed
+10,Record a multi-item donation,"D01, 2026-02-11, P01 2.5, P02 1, P03 1; confirm.",Adds three lines and increases stock.,"Donation #21; P01 24.5 kg, P02 11 kg.",Passed
+11,Prevent cumulative overdraw,"F01: P01 20, then 3; retry 2. P02 1.3; confirm.",Reports 2 kg remaining and accepts the retry.,Available 2 kg; P01 ended at 0 and P02 at 8.7.,Passed
+12,Reject an inactive family,Try to distribute to F08.,Rejects F08 before item entry.,Inactive warning; P01 still has 22 kg.,Passed
+13,Cancel both operations,Decline a donation and use /cancel on a basket.,Keeps both histories and stock intact.,Both cancellations shown; entire saved snapshot identical.,Passed
+14,Retrieve data after restarting,"Add P99, select Save, exit, relaunch and find P99.",Loads P99 with the saved quantity.,Second process found P99; stock 2.25 kg.,Passed
+15,Generate inclusive date report,2026-02-01 to 2026-02-03.,"3 donations, 3 baskets; 102.5 in, 32 out; 2 families and 3 donors.","All six totals matched, including both date boundaries.",Passed
+16,Protect history links and labels,Remove D01 and zero-stock P07. Rename P01 and D01.,Blocks linked deletions and retains original history labels.,Both deletions blocked; original Rice and Ana Costa still in donation #1.,Passed
+17,Validate dates and chart,Reject 2026-02-30 and reversed dates; show the Top 3.,Re-prompts; chart orders by quantity with proportional bar lengths.,"Both date errors displayed; ranking was water 22, rice 20, tuna 17.",Passed
+18,Manage donors and families,"Add D99 with invalid then valid contact, then remove. Add F99 with 3 children in a 2-person household; retry with 2, then activate.","Validates input, removes unused donor and keeps active F99 with 2 children.",Both invalid inputs rejected; donor removed; F99 active with 2 children.,Passed
+19,Preserve the file on save failure,"Create a directory at food_bank.txt.tmp, then save and choose Exit.",Reports failed saves and retains original bytes.,Both save attempts failed safely; original bytes identical.,Passed

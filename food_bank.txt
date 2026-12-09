@@ -1,0 +1,47 @@
+# Azores Food Bank data
+PRODUCT;P01;Rice;Cereals;kg;22;10
+PRODUCT;P02;Pasta;Cereals;kg;10;6
+PRODUCT;P03;Tuna;Canned goods;unit;15;8
+PRODUCT;P04;Chickpeas;Canned goods;unit;4;5
+PRODUCT;P05;UHT milk;Dairy;litre;9;5
+PRODUCT;P06;Powdered milk;Dairy;package;8;4
+PRODUCT;P07;Apple juice;Beverages;litre;0;2
+PRODUCT;P08;Bottled water;Beverages;litre;4;5
+PRODUCT;P09;Soap;Hygiene;unit;10;5
+PRODUCT;P10;Toothpaste;Hygiene;unit;2;3
+PRODUCT;P11;Cooking oil;Other;litre;2.5;3
+PRODUCT;P12;Sugar;Other;kg;7;2
+DONOR;D01;Ana Costa;Individual;Ponta Delgada;donor1@example.org
+DONOR;D02;Mercado do Atlântico;Supermarket;Ribeira Grande;donor2@example.org
+DONOR;D03;Laticínios da Ilha;Company;Lagoa;donor3@example.org
+DONOR;D04;Associação do Bairro;Institution;Vila Franca do Campo;donor4@example.org
+DONOR;D05;Tiago Vieira;Individual;Ponta Delgada;donor5@example.org
+DONOR;D06;Mercearia da Praça;Supermarket;Ribeira Grande;donor6@example.org
+FAMILY;F01;Rita Sousa;Ponta Delgada;4;2;family1@example.org;active
+FAMILY;F02;Paulo Silva;Ribeira Grande;2;0;family2@example.org;active
+FAMILY;F03;Inês Lopes;Lagoa;3;1;family3@example.org;active
+FAMILY;F04;João Melo;Vila Franca do Campo;5;3;family4@example.org;active
+FAMILY;F05;Marta Duarte;Ponta Delgada;2;1;family5@example.org;active
+FAMILY;F06;Nuno Reis;Ribeira Grande;1;0;family6@example.org;active
+FAMILY;F07;Sofia Lima;Lagoa;4;2;family7@example.org;active
+FAMILY;F08;Luís Pires;Vila Franca do Campo;3;1;family8@example.org;inactive
+DONATION;1;2026-02-01;D01;Ana Costa;P01;Rice;Cereals;kg;24.5;P02;Pasta;Cereals;kg;12;P03;Tuna;Canned goods;unit;18
+DONATION;2;2026-02-02;D02;Mercado do Atlântico;P04;Chickpeas;Canned goods;unit;10;P05;UHT milk;Dairy;litre;15
+DONATION;3;2026-02-03;D03;Laticínios da Ilha;P08;Bottled water;Beverages;litre;18;P07;Apple juice;Beverages;litre;5
+DONATION;4;2026-02-04;D04;Associação do Bairro;P09;Soap;Hygiene;unit;14;P10;Toothpaste;Hygiene;unit;6
+DONATION;5;2026-02-05;D05;Tiago Vieira;P11;Cooking oil;Other;litre;6;P12;Sugar;Other;kg;7
+DONATION;6;2026-02-06;D06;Mercearia da Praça;P01;Rice;Cereals;kg;8;P06;Powdered milk;Dairy;package;8
+DONATION;7;2026-02-07;D02;Mercado do Atlântico;P04;Chickpeas;Canned goods;unit;5;P02;Pasta;Cereals;kg;5
+DONATION;8;2026-02-08;D01;Ana Costa;P03;Tuna;Canned goods;unit;10;P05;UHT milk;Dairy;litre;10
+DONATION;9;2026-02-09;D03;Laticínios da Ilha;P01;Rice;Cereals;kg;9.5;P08;Bottled water;Beverages;litre;8
+DONATION;10;2026-02-10;D04;Associação do Bairro;P09;Soap;Hygiene;unit;6;P03;Tuna;Canned goods;unit;4
+DISTRIBUTION;11;2026-02-01;F01;Rita Sousa;P01;Rice;Cereals;kg;4;P02;Pasta;Cereals;kg;3;P03;Tuna;Canned goods;unit;3
+DISTRIBUTION;12;2026-02-02;F02;Paulo Silva;P04;Chickpeas;Canned goods;unit;5;P05;UHT milk;Dairy;litre;4
+DISTRIBUTION;13;2026-02-03;F01;Rita Sousa;P08;Bottled water;Beverages;litre;8;P07;Apple juice;Beverages;litre;5
+DISTRIBUTION;14;2026-02-04;F03;Inês Lopes;P09;Soap;Hygiene;unit;6;P10;Toothpaste;Hygiene;unit;4
+DISTRIBUTION;15;2026-02-05;F04;João Melo;P01;Rice;Cereals;kg;5;P03;Tuna;Canned goods;unit;5;P11;Cooking oil;Other;litre;3.5
+DISTRIBUTION;16;2026-02-06;F05;Marta Duarte;P08;Bottled water;Beverages;litre;7;P05;UHT milk;Dairy;litre;6
+DISTRIBUTION;17;2026-02-07;F06;Nuno Reis;P01;Rice;Cereals;kg;4;P04;Chickpeas;Canned goods;unit;6
+DISTRIBUTION;18;2026-02-08;F07;Sofia Lima;P05;UHT milk;Dairy;litre;6;P03;Tuna;Canned goods;unit;7
+DISTRIBUTION;19;2026-02-09;F04;João Melo;P09;Soap;Hygiene;unit;4;P02;Pasta;Cereals;kg;4
+DISTRIBUTION;20;2026-02-10;F05;Marta Duarte;P01;Rice;Cereals;kg;7;P08;Bottled water;Beverages;litre;7;P03;Tuna;Canned goods;unit;2
