@@ -15,6 +15,7 @@ def products_by_name(products):
     return result
 
 
+# Print the heading and rows for a collection of products.
 def print_products(products):
     print("Code | Name | Category | Quantity | Unit | Minimum stock")
     for product in products:
@@ -29,6 +30,7 @@ def show_inventory(products, grouped=False):
     if len(products) == 0:
         print("No matching products.")
     elif grouped:
+        # Lowercase keys merge category spellings that differ only by letter case.
         groups = {}
         for product in products:
             category = product["category"].lower()
@@ -54,6 +56,7 @@ def show_inventory(products, grouped=False):
           f"| Out of stock: {out_of_stock} | Below minimum: {low_stock}")
 
 
+# Print one operation with its owner, product lines, and total quantity.
 def show_operation(operation):
     print(f"\n#{operation['number']} | {operation['date']} | "
           f"{operation['owner_code']} | {operation['owner_name']}")
@@ -76,6 +79,7 @@ def operation_totals(history):
     return totals
 
 
+# Print received or distributed totals for every current product.
 def show_product_totals(history, products):
     totals = operation_totals(history)
     if len(products) == 0:
@@ -86,6 +90,7 @@ def show_product_totals(history, products):
               f"{quantity_text(totals.get(code, 0))} {product['unit']}")
 
 
+# Print every recorded operation belonging to one donor or family.
 def show_owner_history(history, code):
     matched = False
     for operation in history:
@@ -96,6 +101,7 @@ def show_owner_history(history, code):
         print("No operations on record.")
 
 
+# Count and print records grouped by a selected text field.
 def show_counts(records, field):
     counts = {}
     labels = {}
@@ -112,6 +118,7 @@ def show_counts(records, field):
         print(f"{labels[key]}: {counts[key]}")
 
 
+# Rank and display the three most-distributed products as a text chart.
 def show_top_products(distributions, products):
     totals = operation_totals(distributions)
     if len(totals) == 0:
@@ -134,6 +141,7 @@ def show_top_products(distributions, products):
               f"{quantity_text(quantity)} {product['unit']}")
 
 
+# Print products that appear in donations but never in distributions.
 def show_received_only(data):
     received = set(operation_totals(data["donations"]))
     distributed = set(operation_totals(data["distributions"]))
@@ -145,6 +153,7 @@ def show_received_only(data):
         print(f"{code} | {data['products'][code]['name']}")
 
 
+# Collect unique, case-insensitive categories from an operation history.
 def operation_categories(history):
     categories = set()
     for operation in history:
@@ -153,6 +162,7 @@ def operation_categories(history):
     return categories
 
 
+# Print categories found in both donation and distribution histories.
 def show_common_categories(data):
     received = operation_categories(data["donations"])
     distributed = operation_categories(data["distributions"])
@@ -164,6 +174,7 @@ def show_common_categories(data):
         print(category)
 
 
+# Summarize operation count, quantity, and distinct owners for a date range.
 def activity_totals(history, start, end):
     count = 0
     quantity = 0
@@ -179,6 +190,7 @@ def activity_totals(history, start, end):
     return count, quantity, len(owners)
 
 
+# Print donation and distribution activity between two dates.
 def show_activity(data, start, end):
     donations, received, donors = activity_totals(data["donations"], start, end)
     distributions, distributed, families = activity_totals(data["distributions"], start, end)

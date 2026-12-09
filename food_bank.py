@@ -9,6 +9,7 @@ DATA_FILE = "food_bank.txt"
 
 # Menu options are numbered from 1. Submenus also accept 0 to go back.
 def menu(title, choices, back=True):
+    # Keep displaying the menu until the user enters a number in its valid range.
     print(f"\n=== {title} ===")
     for index in range(len(choices)):
         print(f"{index + 1}. {choices[index]}")
@@ -41,10 +42,12 @@ def ask_text(prompt, default=""):
             print(error)
 
 
+# Reuse the text prompt while showing the current value as the editing default.
 def edit_text(label, value):
     return ask_text(f"{label} [{value}]", value)
 
 
+# Ask for a whole number that is not below the supplied minimum.
 def ask_number(label, minimum, default=""):
     while True:
         value = input(label + ": ").strip()
@@ -56,6 +59,7 @@ def ask_number(label, minimum, default=""):
             print(error)
 
 
+# Ask for a stock quantity, allowing up to three decimal places.
 def ask_quantity(label, default=""):
     while True:
         value = input(label + ": ").strip()
@@ -67,6 +71,7 @@ def ask_quantity(label, default=""):
             print(error)
 
 
+# Ask for a valid date and optionally recognize /cancel.
 def ask_date(label, allow_cancel=False):
     while True:
         value = input(label + " (YYYY-MM-DD): ").strip()
@@ -78,6 +83,7 @@ def ask_date(label, allow_cancel=False):
             print(error)
 
 
+# Keep asking until the user gives a clear yes-or-no response.
 def yes_no(prompt):
     while True:
         answer = input(prompt + " (y/n): ").strip().lower()
@@ -88,6 +94,7 @@ def yes_no(prompt):
         print("Enter y or n.")
 
 
+# Normalize a new code and ensure that it is not already in use.
 def new_code(records):
     value = input("New code (or /cancel): ").strip()
     if value.lower() == "/cancel":
@@ -103,6 +110,7 @@ def new_code(records):
         return ""
 
 
+# Find one dictionary record by its case-insensitive code.
 def find_record(records, label):
     value = input(label + " code: ").strip().upper()
     record = records.get(value)
@@ -123,6 +131,7 @@ def search_records(records, query, fields):
     return matches
 
 
+# Collect all fields needed to create or edit a product record.
 def ask_product(code, existing=None, unit_locked=False):
     if existing is None:
         name = ask_text("Name")
@@ -146,6 +155,7 @@ def ask_product(code, existing=None, unit_locked=False):
             "quantity": quantity, "minimum": minimum}
 
 
+# Ask for and validate either a donor phone number or email address.
 def ask_donor_contact(default=""):
     while True:
         if default == "":
@@ -158,6 +168,7 @@ def ask_donor_contact(default=""):
             print(error)
 
 
+# Collect all fields needed to create or edit a donor record.
 def ask_donor(code, existing=None):
     if existing is None:
         name = ask_text("Name")
@@ -172,6 +183,7 @@ def ask_donor(code, existing=None):
     return bank_data.make_donor(code, name, entity_type, municipality, contact)
 
 
+# Collect household sizes and ensure children do not exceed all members.
 def ask_household(existing=None):
     if existing is None:
         members = ask_number("Household members", 1)
@@ -187,6 +199,7 @@ def ask_household(existing=None):
     return members, children
 
 
+# Collect all fields needed to create or edit a beneficiary family.
 def ask_family(code, existing=None):
     if existing is None:
         name = ask_text("Responsible person")
@@ -214,6 +227,7 @@ def product_has_history(code, history):
     return False
 
 
+# Remove a product only when its stock and history make deletion safe.
 def remove_product(data, product):
     code = product["code"]
     if product["quantity"] != 0:
@@ -226,6 +240,7 @@ def remove_product(data, product):
         print("Product removed.")
 
 
+# Prevent deletion of a donor referenced by recorded donations.
 def remove_donor(data, donor):
     code = donor["code"]
     for operation in data["donations"]:
@@ -237,11 +252,13 @@ def remove_donor(data, donor):
         print("Donor removed.")
 
 
+# Replace a record in memory using its code as the dictionary key.
 def save_record(records, record):
     records[record["code"]] = record
     print("Record updated in memory.")
 
 
+# Run product add, edit, remove, search, and listing actions.
 def manage_products(data):
     products = data["products"]
     choices = ["Add", "Edit", "Remove", "Find by code", "Search by name",
@@ -278,6 +295,7 @@ def manage_products(data):
         choice = menu("Products", choices)
 
 
+# Print donor records in a compact table or explain when none match.
 def show_donors(donors):
     if len(donors) == 0:
         print("No matching donors.")
@@ -288,6 +306,7 @@ def show_donors(donors):
                   f"{donor['municipality']} | {donor['contact']}")
 
 
+# Print family records in a compact table or explain when none match.
 def show_families(families):
     if len(families) == 0:
         print("No matching families.")
@@ -299,6 +318,7 @@ def show_families(families):
                   f"{family['contact']} | {family['status']}")
 
 
+# Run donor add, edit, remove, search, and listing actions.
 def manage_donors(data):
     donors = data["donors"]
     choices = ["Add", "Edit", "Remove", "Find by code", "List all",
@@ -327,6 +347,7 @@ def manage_donors(data):
         choice = menu("Donors", choices)
 
 
+# Let the user switch a family between active and inactive status.
 def change_family_status(family):
     if yes_no(f"Activate family {family['code']}"):
         family["status"] = "active"
@@ -335,6 +356,7 @@ def change_family_status(family):
     print(f"Family status: {family['status']}.")
 
 
+# Run family add, edit, status, search, and listing actions.
 def manage_families(data):
     families = data["families"]
     choices = ["Add", "Edit", "Set active or inactive", "Find by code",
@@ -369,6 +391,7 @@ def manage_families(data):
         choice = menu("Families", choices)
 
 
+# Return products whose category exactly matches the requested category.
 def filter_category(products, category):
     matches = []
     for product in products.values():
@@ -377,6 +400,7 @@ def filter_category(products, category):
     return matches
 
 
+# Return either products below minimum stock or products with no stock.
 def filter_stock(products, low_stock):
     matches = []
     for product in products.values():
@@ -387,6 +411,7 @@ def filter_stock(products, low_stock):
     return matches
 
 
+# Display the selected inventory view and keep its submenu open.
 def view_inventory(products):
     choices = ["Full inventory", "Alphabetical by name", "Grouped by category",
                "Filter by category", "Low stock", "Out of stock"]
@@ -467,6 +492,7 @@ def collect_items(products, distributing):
                 existing["quantity"] += quantity
 
 
+# Choose the next operation number after the largest number already recorded.
 def next_operation_number(history):
     largest = 0
     for operation in history:
@@ -475,6 +501,7 @@ def next_operation_number(history):
     return largest + 1
 
 
+# Record either a donor contribution or a distribution to an active family.
 def record_operation(data, distributing):
     products = data["products"]
     if distributing:
@@ -499,6 +526,7 @@ def record_operation(data, distributing):
         print("Operation cancelled.")
         return
     if distributing:
+        # Show only products that can actually be added to a distribution basket.
         available = []
         for product in products.values():
             if product["quantity"] > 0:
@@ -531,6 +559,7 @@ def record_operation(data, distributing):
     print(f"{title} {number} recorded.")
 
 
+# Run the available statistical and history reports.
 def reports_menu(data):
     choices = ["Quantity received per product", "Quantity distributed per product",
                "Donations by donor", "Baskets by family", "Families per municipality",
@@ -571,6 +600,7 @@ def reports_menu(data):
         choice = menu("Reports", choices)
 
 
+# Load the data file and run the application's main menu until exit.
 def main():
     data, writable = bank_data.load_data(DATA_FILE)
     # A partial load still supports viewing records. Block any writes to the original file.
@@ -584,6 +614,7 @@ def main():
         try:
             choice = menu("AZORES FOOD BANK", choices, False)
             if choice == 9:
+                # Exit normally only after saving, unless the user confirms discarding changes.
                 running = writable and not bank_data.save_data(DATA_FILE, data)
                 if running and yes_no("Exit without saving this session"):
                     running = False

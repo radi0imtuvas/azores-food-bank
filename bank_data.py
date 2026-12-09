@@ -19,6 +19,7 @@ def clean_code(value):
     return value
 
 
+# Convert text to a whole number and enforce its minimum allowed value.
 def whole_number(value, minimum):
     try:
         number = int(value)
@@ -29,6 +30,7 @@ def whole_number(value, minimum):
     return number
 
 
+# Convert a quantity into whole thousandths for exact stock arithmetic.
 def read_quantity(value):
     """Store quantities as whole thousandths for exact stock arithmetic."""
     value = value.strip()
@@ -61,6 +63,7 @@ def quantity_text(quantity):
     return f"{whole}.{fraction:03d}".rstrip("0")
 
 
+# Check that every character in a date component is an ASCII digit.
 def all_date_digits(value):
     for character in value:
         if character not in "0123456789":
@@ -68,6 +71,7 @@ def all_date_digits(value):
     return True
 
 
+# Validate a date and return it unchanged in YYYY-MM-DD format.
 def valid_date(value):
     value = value.strip()
     parts = value.split("-")
@@ -85,12 +89,14 @@ def valid_date(value):
     raise ValueError("Enter a valid date in YYYY-MM-DD format.")
 
 
+# Validate product fields and build a consistent product dictionary.
 def make_product(code, name, category, unit, quantity, minimum):
     return {"code": clean_code(code), "name": clean_text(name),
             "category": clean_text(category), "unit": clean_text(unit),
             "quantity": read_quantity(quantity), "minimum": read_quantity(minimum)}
 
 
+# Validate a donor contact as either a basic email address or phone number.
 def donor_contact(value):
     value = clean_text(value)
     if "@" in value:
@@ -114,12 +120,14 @@ def donor_contact(value):
     raise ValueError("Enter a phone number or email address.")
 
 
+# Validate donor fields and build a consistent donor dictionary.
 def make_donor(code, name, entity_type, municipality, contact):
     return {"code": clean_code(code), "name": clean_text(name),
             "type": clean_text(entity_type), "municipality": clean_text(municipality),
             "contact": donor_contact(contact)}
 
 
+# Validate family fields and build a consistent beneficiary dictionary.
 def make_family(code, name, municipality, members, children, contact, status):
     members = whole_number(members, 1)
     children = whole_number(children, 0)
@@ -133,6 +141,7 @@ def make_family(code, name, municipality, members, children, contact, status):
             "children": children, "contact": clean_text(contact), "status": status}
 
 
+# Add a code-keyed record only when that code is not already present.
 def add_unique(records, record):
     code = record["code"]
     if code in records:
@@ -146,6 +155,7 @@ def empty_data():
             "donations": [], "distributions": []}
 
 
+# Parse and add one product, donor, or family line from the data file.
 def load_master(fields, data):
     kind = fields[0]
     if kind == "PRODUCT" and len(fields) == 7:
@@ -163,6 +173,7 @@ def load_master(fields, data):
         raise ValueError("Unknown record type or incorrect number of fields.")
 
 
+# Parse and validate one donation or distribution with all of its product lines.
 def load_operation(fields, data, history, owners, numbers):
     # The first five fields describe the operation. Each item has five fields.
     if len(fields) < 10 or (len(fields) - 5) % 5 != 0:
@@ -178,6 +189,7 @@ def load_operation(fields, data, history, owners, numbers):
 
     items = []
     item_codes = set()
+    # Product details are snapshots, preserving what was recorded at operation time.
     for index in range(5, len(fields), 5):
         code = clean_code(fields[index])
         quantity = read_quantity(fields[index + 4])
@@ -193,6 +205,7 @@ def load_operation(fields, data, history, owners, numbers):
     numbers.add(number)
 
 
+# Load valid records and report whether the complete file is safe to modify.
 def load_data(filename):
     data = empty_data()
     readable = True
@@ -233,6 +246,7 @@ def load_data(filename):
     return data, readable
 
 
+# Write one record as a semicolon-delimited line.
 def write_record(file, fields):
     values = []
     for value in fields:
@@ -240,6 +254,7 @@ def write_record(file, fields):
     file.write(";".join(values) + "\n")
 
 
+# Save every product in the master-record file format.
 def save_products(file, products):
     for product in products.values():
         write_record(file, ["PRODUCT", product["code"], product["name"],
@@ -248,12 +263,14 @@ def save_products(file, products):
                             quantity_text(product["minimum"])])
 
 
+# Save every donor in the master-record file format.
 def save_donors(file, donors):
     for donor in donors.values():
         write_record(file, ["DONOR", donor["code"], donor["name"], donor["type"],
                             donor["municipality"], donor["contact"]])
 
 
+# Save every family in the master-record file format.
 def save_families(file, families):
     for family in families.values():
         write_record(file, ["FAMILY", family["code"], family["name"],
@@ -261,8 +278,10 @@ def save_families(file, families):
                             family["contact"], family["status"]])
 
 
+# Save a complete donation or distribution history.
 def save_operations(file, label, history):
     for operation in history:
+        # Operation header fields come first, followed by repeating five-field item groups.
         fields = [label, operation["number"], operation["date"],
                   operation["owner_code"], operation["owner_name"]]
         for item in operation["items"]:
@@ -270,9 +289,8 @@ def save_operations(file, label, history):
                            item["unit"], quantity_text(item["quantity"])])
         write_record(file, fields)
 
-
+# Save a complete snapshot safely by replacing the original only after writing succeeds.
 def save_data(filename, data):
-    # Replace the previous snapshot only after all parts have been written.
     temporary = filename + ".tmp"
     try:
         with open(temporary, "w", encoding="utf-8") as file:
