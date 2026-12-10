@@ -1,9 +1,12 @@
 """Validation and text-file storage for the Azores Food Bank."""
 
+# Ownership comments describe responsibilities from the Trello project plan.
+
 from os import replace
 
 
 # Semicolons separate fields in the data file, so keep them out of text values.
+# Trello plan: Haris | Shared text, code, and quantity validation.
 def clean_text(value):
     value = value.strip()
     if value == "" or ";" in value or "\n" in value or "\r" in value:
@@ -90,6 +93,7 @@ def valid_date(value):
 
 
 # Validate product fields and build a consistent product dictionary.
+# Trello plan: Haris | Product validation and records.
 def make_product(code, name, category, unit, quantity, minimum):
     return {"code": clean_code(code), "name": clean_text(name),
             "category": clean_text(category), "unit": clean_text(unit),
@@ -97,6 +101,7 @@ def make_product(code, name, category, unit, quantity, minimum):
 
 
 # Validate a donor contact as either a basic email address or phone number.
+# Trello plan: Aurimas | Donor contact and family field validation.
 def donor_contact(value):
     value = clean_text(value)
     if "@" in value:
@@ -150,12 +155,14 @@ def add_unique(records, record):
 
 
 # Dictionaries let us look up records by code. Lists keep operations in recording order.
+# Trello plan: Justas | Project data model and record structure.
 def empty_data():
     return {"products": {}, "donors": {}, "families": {},
             "donations": [], "distributions": []}
 
 
 # Parse and add one product, donor, or family line from the data file.
+# Trello plan: Haris | Loading and saving text records.
 def load_master(fields, data):
     kind = fields[0]
     if kind == "PRODUCT" and len(fields) == 7:

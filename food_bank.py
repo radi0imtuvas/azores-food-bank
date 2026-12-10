@@ -1,5 +1,10 @@
 """Run with: python3 food_bank.py, from the project directory."""
 
+# Ownership comments describe responsibilities from the Trello project plan.
+# Justas: project design, reports, report testing, and final submission.
+# Haris: menus, products, inventory, file storage, and related tests.
+# Aurimas: donors, families, donations, baskets, demo data, and operation tests.
+
 import bank_data
 import bank_reports
 
@@ -8,6 +13,7 @@ DATA_FILE = "food_bank.txt"
 
 
 # Menu options are numbered from 1. Submenus also accept 0 to go back.
+# Trello plan: Haris | Console menus and shared input checks.
 def menu(title, choices, back=True):
     # Keep displaying the menu until the user enters a number in its valid range.
     print(f"\n=== {title} ===")
@@ -132,6 +138,7 @@ def search_records(records, query, fields):
 
 
 # Collect all fields needed to create or edit a product record.
+# Trello plan: Haris | Product entry and editing.
 def ask_product(code, existing=None, unit_locked=False):
     if existing is None:
         name = ask_text("Name")
@@ -156,6 +163,7 @@ def ask_product(code, existing=None, unit_locked=False):
 
 
 # Ask for and validate either a donor phone number or email address.
+# Trello plan: Aurimas | Donor contact and household information.
 def ask_donor_contact(default=""):
     while True:
         if default == "":
@@ -241,6 +249,7 @@ def remove_product(data, product):
 
 
 # Prevent deletion of a donor referenced by recorded donations.
+# Trello plan: Aurimas | Donor removal and donation history protection.
 def remove_donor(data, donor):
     code = donor["code"]
     for operation in data["donations"]:
@@ -259,6 +268,7 @@ def save_record(records, record):
 
 
 # Run product add, edit, remove, search, and listing actions.
+# Trello plan: Haris | Product management and search.
 def manage_products(data):
     products = data["products"]
     choices = ["Add", "Edit", "Remove", "Find by code", "Search by name",
@@ -296,6 +306,7 @@ def manage_products(data):
 
 
 # Print donor records in a compact table or explain when none match.
+# Trello plan: Aurimas | Donor and family listings, searches, and status changes.
 def show_donors(donors):
     if len(donors) == 0:
         print("No matching donors.")
@@ -392,6 +403,7 @@ def manage_families(data):
 
 
 # Return products whose category exactly matches the requested category.
+# Trello plan: Haris | Inventory filtering and views.
 def filter_category(products, category):
     matches = []
     for product in products.values():
@@ -433,6 +445,7 @@ def view_inventory(products):
 
 
 # For a basket, count what is already in the draft when checking remaining stock.
+# Trello plan: Aurimas | Donation and basket entry, stock checks, and confirmation.
 def ask_item_quantity(product, selected, distributing):
     available = product["quantity"] - selected
     if distributing and available == 0:
@@ -560,6 +573,7 @@ def record_operation(data, distributing):
 
 
 # Run the available statistical and history reports.
+# Trello plan: Justas | Reports menu and date-range checks.
 def reports_menu(data):
     choices = ["Quantity received per product", "Quantity distributed per product",
                "Donations by donor", "Baskets by family", "Families per municipality",
@@ -601,6 +615,7 @@ def reports_menu(data):
 
 
 # Load the data file and run the application's main menu until exit.
+# Trello plan: Haris | Main menu, startup loading, and saving.
 def main():
     data, writable = bank_data.load_data(DATA_FILE)
     # A partial load still supports viewing records. Block any writes to the original file.

@@ -1,9 +1,12 @@
 """Console listings, history reports and a text chart."""
 
+# Ownership comments describe responsibilities from the Trello project plan.
+
 from bank_data import quantity_text
 
 
 # Sort using lowercase names, with product codes breaking ties.
+# Trello plan: Haris | Inventory sorting, listings, and stock summaries.
 def products_by_name(products):
     sort_keys = []
     for product in products.values():
@@ -57,6 +60,7 @@ def show_inventory(products, grouped=False):
 
 
 # Print one operation with its owner, product lines, and total quantity.
+# Trello plan: Aurimas | Donation and basket summaries used during confirmation.
 def show_operation(operation):
     print(f"\n#{operation['number']} | {operation['date']} | "
           f"{operation['owner_code']} | {operation['owner_name']}")
@@ -70,6 +74,7 @@ def show_operation(operation):
 
 
 # Accumulate amounts by product code so repeated appearances contribute to one total.
+# Trello plan: Justas | Product totals, history reports, and the text chart.
 def operation_totals(history):
     totals = {}
     for operation in history:
@@ -142,6 +147,7 @@ def show_top_products(distributions, products):
 
 
 # Print products that appear in donations but never in distributions.
+# Trello plan: Justas | Set comparisons and date-range reports.
 def show_received_only(data):
     received = set(operation_totals(data["donations"]))
     distributed = set(operation_totals(data["distributions"]))
