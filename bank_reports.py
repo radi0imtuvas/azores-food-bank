@@ -1,7 +1,5 @@
 """Console listings, history reports and a text chart."""
 
-# Ownership comments describe responsibilities from the Trello project plan.
-
 from bank_data import quantity_text
 
 
