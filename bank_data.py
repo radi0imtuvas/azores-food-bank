@@ -1,7 +1,5 @@
 """Validation and text-file storage for the Azores Food Bank."""
 
-# Ownership comments describe responsibilities from the Trello project plan.
-
 from os import replace
 
 

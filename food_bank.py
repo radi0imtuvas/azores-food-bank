@@ -1,9 +1,6 @@
 """Run with: python3 food_bank.py, from the project directory."""
 
-# Ownership comments describe responsibilities from the Trello project plan.
-# Justas: project design, reports, report testing, and final submission.
-# Haris: menus, products, inventory, file storage, and related tests.
-# Aurimas: donors, families, donations, baskets, demo data, and operation tests.
+
 
 import bank_data
 import bank_reports
